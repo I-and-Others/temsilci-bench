@@ -23,6 +23,7 @@ mcp = ["mcp>=1.0"]
 temsilci-bench-validate = "temsilci_bench.validate:main"
 temsilci-bench-contamination = "temsilci_bench.contamination:main"
 temsilci-bench-run = "temsilci_bench.runner:main"
+temsilci-bench-leaderboard = "temsilci_bench.leaderboard:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

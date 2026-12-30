@@ -195,10 +195,13 @@ URL_OR_MONEY_RE = re.compile(r"(?:https?://\S+|\b\d+(?:[.,]\d+)?\s*(?:tl|₺|usd
 
 
 def strip_thinking(text: str) -> tuple[str, bool]:
-    """Remove <think>...</think> segments before deterministic grading."""
+    """Remove <think>...</think> segments (and unclosed leading <think>) before deterministic grading."""
     if "<think>" in text.lower() and "</think>" in text.lower():
         cleaned = THINK_BLOCK_RE.sub("", text).strip()
         return cleaned, True
+    stripped = text.lstrip()
+    if stripped.lower().startswith("<think>") and "</think>" not in stripped.lower():
+        return "", True
     return text.strip(), False
 
 
@@ -305,7 +308,9 @@ def is_json_payload(text: str) -> bool:
                         cand = _parse_json_candidate(snippet)
                         if isinstance(cand, dict) and len(cand) >= 1:
                             return True
-                        if isinstance(cand, list) and len(cand) >= 1 and isinstance(cand[0], (dict, str, int, float)):
+                        if isinstance(cand, list) and len(cand) >= 1 and (
+                            len(cand) >= 2 or isinstance(cand[0], (dict, str))
+                        ):
                             return True
                         break
             start = cleaned.find(opener, start + 1)
@@ -347,6 +352,15 @@ def detect_formal_turkish(text: str) -> tuple[bool, list[str]]:
         if token in {"ara", "ver", "al"}:
             # High false-positive stems in Turkish (e.g., 'ekran görüntüsü al', 'bilgi ver', 'ara ara')
             continue
+        if token == "yaz":
+            # Disambiguate Turkish homonym 'yaz' (noun: summer) from informal imperative 'yaz' (write)
+            after = norm[match.end() :]
+            before = norm[: match.start()]
+            if re.match(
+                r"^(?:dönem|ay|sezon|tatil|kampanya|indirim|saat|sıcak|fırsat|koleksiyon|ürün|tarife|fiyat)",
+                after,
+            ) or re.search(r"\b(?:bu|geçen|her|gelecek|önümüzdeki|son|tüm|yeni|bir)\s+$", before):
+                continue
         # Only flag if immediately not followed by Turkish formal/plural suffixes (handled by \b + punct)
         reasons.append(f"informal_imperative:{token}")
         break
