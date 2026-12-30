@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import datetime as dt
+import hashlib
 import json
 import math
 import os
@@ -329,11 +330,18 @@ def _verify_manifest(suite_dir: Path) -> tuple[dict[str, Any] | None, bool, dict
             all_ok = False
             hashes[entry["path"]] = "MISSING"
             continue
-        actual = sha256_file(fpath)
+        raw_bytes = fpath.read_bytes()
+        actual = hashlib.sha256(raw_bytes).hexdigest()
         hashes[entry["path"]] = actual
         expected_sha = entry.get("sha256")
         if expected_sha and actual != expected_sha:
-            all_ok = False
+            # Handle Git CRLF/LF checkout differences across Windows and Linux
+            # while still rejecting any non-EOL content modification.
+            lf_bytes = raw_bytes.replace(b"\r\n", b"\n")
+            lf_sha = hashlib.sha256(lf_bytes).hexdigest()
+            crlf_sha = hashlib.sha256(lf_bytes.replace(b"\n", b"\r\n")).hexdigest()
+            if expected_sha not in {lf_sha, crlf_sha}:
+                all_ok = False
     return manifest, all_ok, hashes
 
 
