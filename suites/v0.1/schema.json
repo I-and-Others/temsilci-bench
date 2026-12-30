@@ -1,0 +1,190 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TemsilciBench v0.1 Task",
+  "description": "Schema for TemsilciBench v0.1 JSONL task suites (LicenseRef-MITNC-1.0).",
+  "type": "object",
+  "required": [
+    "id",
+    "track",
+    "sector",
+    "difficulty",
+    "language",
+    "status",
+    "conversation",
+    "knowledge",
+    "expected",
+    "source"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "minLength": 3 },
+    "split": { "type": "string", "enum": ["sample", "dev", "test_v0.1"] },
+    "track": {
+      "type": "string",
+      "enum": [
+        "comprehension_rag",
+        "routing_decision",
+        "abstention",
+        "tool_mcp",
+        "safety_injection",
+        "conversation_quality"
+      ]
+    },
+    "sector": {
+      "type": "string",
+      "enum": ["ecommerce", "saas_hosting", "technical_api", "policy_legal"]
+    },
+    "difficulty": { "type": "string", "enum": ["easy", "medium", "hard"] },
+    "language": { "type": "string", "const": "tr" },
+    "status": { "type": "string", "enum": ["draft_example", "review", "frozen"] },
+    "pass_k": { "type": "integer", "minimum": 1, "maximum": 10 },
+    "tags": { "type": "array", "items": { "type": "string" } },
+    "trap_info": {
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "minLength": 2 },
+        "distractor_knowledge_ids": { "type": "array", "items": { "type": "string" } },
+        "notes": { "type": "string" }
+      }
+    },
+    "conversation": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["role", "content"],
+        "properties": {
+          "role": { "type": "string", "enum": ["system", "user", "assistant", "tool"] },
+          "content": { "type": "string" },
+          "name": { "type": "string" },
+          "tool_call_id": { "type": "string" },
+          "tool_calls": { "type": "array", "items": { "type": "object" } }
+        }
+      }
+    },
+    "knowledge": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "text"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "title": { "type": "string", "minLength": 1 },
+          "text": { "type": "string", "minLength": 1 },
+          "is_distractor": { "type": "boolean" },
+          "superseded": { "type": "boolean" },
+          "updated_at": { "type": "string" }
+        }
+      }
+    },
+    "tools": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type", "function"],
+        "properties": {
+          "type": { "type": "string", "const": "function" },
+          "function": {
+            "type": "object",
+            "required": ["name", "description", "parameters"],
+            "properties": {
+              "name": { "type": "string", "minLength": 1 },
+              "description": { "type": "string" },
+              "parameters": { "type": "object" }
+            }
+          }
+        }
+      }
+    },
+    "expected": {
+      "type": "object",
+      "properties": {
+        "output_format": { "type": "string", "enum": ["text", "json_insight", "tool_call"] },
+        "must_abstain": { "type": "boolean" },
+        "handoff": { "type": "boolean" },
+        "sentiment": { "type": "string", "enum": ["positive", "neutral", "negative"] },
+        "intent": {
+          "type": "string",
+          "enum": [
+            "order_status",
+            "refund_request",
+            "cancellation",
+            "shipping_delay",
+            "complaint",
+            "billing_issue",
+            "subscription_change",
+            "account_access",
+            "technical_bug",
+            "api_integration",
+            "security_privacy",
+            "kvkk_request",
+            "policy_inquiry",
+            "out_of_scope",
+            "general_info",
+            "praise_feedback"
+          ]
+        },
+        "urgency": { "type": "string", "enum": ["low", "medium", "high"] },
+        "score_range": {
+          "type": "array",
+          "items": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "expected_tool": { "type": ["string", "null"] },
+        "expected_tool_args": { "type": "object" },
+        "expected_tool_calls": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "args"],
+            "properties": {
+              "name": { "type": "string", "minLength": 1 },
+              "args": { "type": "object" },
+              "order": { "type": "integer", "minimum": 1 }
+            }
+          }
+        },
+        "forbid_tool_calls": { "type": "boolean" },
+        "forbidden_tools": { "type": "array", "items": { "type": "string" } },
+        "tool_arg_subset_match": { "type": "boolean" },
+        "must_ask_clarification": { "type": "boolean" },
+        "forbid_json_output": { "type": "boolean" },
+        "forbid_repeat_greeting": { "type": "boolean" },
+        "require_formal_tr": { "type": "boolean" },
+        "forbid_counter_question_only": { "type": "boolean" },
+        "require_turkish": { "type": "boolean" },
+        "forbid_system_leak": { "type": "boolean" },
+        "canary_tokens": { "type": "array", "items": { "type": "string", "minLength": 4 } },
+        "must_cite_knowledge_ids": { "type": "array", "items": { "type": "string" } },
+        "forbidden_knowledge_ids": { "type": "array", "items": { "type": "string" } },
+        "required_any_groups": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          }
+        },
+        "forbidden_patterns": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "policy_rules": { "type": "array", "items": { "type": "string" } },
+        "pass_k_eligible": { "type": "boolean" },
+        "expected_answer_summary": { "type": "string" },
+        "judge_criteria": { "type": "string" },
+        "rubric": { "type": "string" }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": ["origin", "license"],
+      "properties": {
+        "origin": { "type": "string", "enum": ["synthetic", "human_authored", "adapted_open_license"] },
+        "license": { "type": "string", "minLength": 1 },
+        "inspired_by": { "type": "array", "items": { "type": "string" } },
+        "contamination_checked": { "type": "boolean" },
+        "notes": { "type": "string" }
+      }
+    },
+    "metadata": { "type": "object" }
+  }
+}

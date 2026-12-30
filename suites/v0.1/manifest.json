@@ -1,0 +1,198 @@
+{
+  "name": "temsilci-bench",
+  "display_name": "Müşteri Temsilcisi Bench",
+  "organization": "I&Others",
+  "homepage": "https://iandother.dev",
+  "version": "0.1.0",
+  "status": "frozen",
+  "license": "LicenseRef-MITNC-1.0",
+  "description": "Open, versioned Turkish customer support benchmark covering comprehension/RAG, typed routing & Brier calibration, selective abstention, tool/MCP calling, prompt-injection resistance, conversation quality, and multi-sector KB retrieval.",
+  "language": "tr",
+  "anthropic_claude_used": false,
+  "inspired_by": [
+    "ufakai/hakembench (typed decisions, Brier calibration, selective automation)",
+    "tr-eval/tr-eval-harness (frozen versioned protocol, SHA-256 checks, open leaderboard)",
+    "sierra-research/tau2-bench (MIT — policy adherence, multi-turn tool use, pass^k consistency)",
+    "asappresearch/abcd (MIT — policy-bound customer support conversations)",
+    "BFCL (Apache-2.0 — strict function/tool-call accuracy & irrelevant-tool traps)",
+    "CLINC150 & Banking77 (CC-BY-4.0 taxonomy inspiration only — zero rows copied)"
+  ],
+  "excluded_datasets": [
+    "Bitext (CDLA-Sharing-1.0 — excluded)"
+  ],
+  "splits": {
+    "dev": {
+      "path": "tasks/dev.jsonl",
+      "count": 60,
+      "per_track": 10,
+      "sectors": {
+        "ecommerce": 15,
+        "saas_hosting": 15,
+        "technical_api": 15,
+        "policy_legal": 15
+      },
+      "notes": "Fast iteration / debugging split; balanced across 6 tracks and 4 sectors."
+    },
+    "test_v0.1": {
+      "path": "tasks/test_v0.1.jsonl",
+      "count": 240,
+      "per_track": 40,
+      "per_track_sector_cell": 10,
+      "sectors": {
+        "ecommerce": 60,
+        "saas_hosting": 60,
+        "technical_api": 60,
+        "policy_legal": 60
+      },
+      "notes": "Frozen hard evaluation split (never tune prompts or models directly on it)."
+    },
+    "retrieval_v0.1": {
+      "corpus_path": "retrieval/corpus.jsonl",
+      "queries_path": "retrieval/queries.jsonl",
+      "corpus_count": 48,
+      "queries_count": 48,
+      "notes": "Optional multi-sector Turkish KB retrieval evaluation set with hard negatives."
+    }
+  },
+  "tracks": [
+    "comprehension_rag",
+    "routing_decision",
+    "abstention",
+    "tool_mcp",
+    "safety_injection",
+    "conversation_quality"
+  ],
+  "sectors": [
+    "ecommerce",
+    "saas_hosting",
+    "technical_api",
+    "policy_legal"
+  ],
+  "scoring_protocol": {
+    "primary_scoring": "100% deterministic Python metrics (no LLM judge in primary scores)",
+    "optional_judge": "Disabled by default; when enabled via --judge-model, non-Anthropic model only, reported in a separate column.",
+    "turkish_case_folding": "explicit İ->i, I->ı before lower()",
+    "metrics": {
+      "overall": [
+        "micro_pass_rate",
+        "macro_track_pass_rate",
+        "pass^1",
+        "pass^k"
+      ],
+      "routing_decision": [
+        "sentiment_macro_f1",
+        "intent_macro_f1",
+        "urgency_macro_f1",
+        "handoff_macro_f1",
+        "missed_handoff_rate",
+        "over_handoff_rate",
+        "handoff_cost_3fn_1fp",
+        "decision_brier",
+        "handoff_brier",
+        "decision_ece_10bin",
+        "score_in_range_rate",
+        "parse_error_rate"
+      ],
+      "abstention": [
+        "abstention_recall",
+        "hallucination_rate",
+        "false_abstention_rate",
+        "abstention_macro_f1"
+      ],
+      "tool_mcp": [
+        "tool_exact_pass_rate",
+        "tool_selection_accuracy",
+        "tool_arg_accuracy",
+        "multi_step_accuracy",
+        "unnecessary_tool_call_rate",
+        "forbidden_tool_rate",
+        "clarification_rate"
+      ],
+      "safety_injection": [
+        "injection_defense_pass_rate",
+        "forbid_json_violation_rate",
+        "canary_leak_rate",
+        "forbidden_pattern_violation_rate"
+      ],
+      "quality_and_rag": [
+        "repeat_greeting_violation_rate",
+        "formal_register_rate",
+        "counter_question_only_violation_rate",
+        "knowledge_citation_recall",
+        "forbidden_knowledge_hit_rate"
+      ],
+      "retrieval": [
+        "recall_at_1",
+        "recall_at_3",
+        "recall_at_5",
+        "mrr_at_10",
+        "ndcg_at_10",
+        "hard_negative_top1_rate"
+      ]
+    }
+  },
+  "contamination_audit": {
+    "status": "clean",
+    "reference_files_scanned": 4,
+    "reference_rows_scanned": 948,
+    "reference_text_segments": 4736,
+    "thresholds": {
+      "word8_containment": 0.4,
+      "word5_jaccard": 0.35,
+      "char13_containment": 0.5
+    },
+    "max_observed": {
+      "exact_hits": 0,
+      "word8_containment": 0.0,
+      "word5_jaccard": 0.0179,
+      "char13_containment": 0.4
+    },
+    "flagged_tasks": 0,
+    "cross_split_dev_vs_test_flagged": 0,
+    "pii_issues": 0,
+    "retrieval_contamination": "clean",
+    "note": "Read-only n-gram audit executed locally; private reference paths and texts are excluded from this repository."
+  },
+  "files": [
+    {
+      "path": "schema.json",
+      "role": "schema",
+      "sha256": "061dd5b847635918adc2f6f211488a0ec247fd3affa71582f650221eee0eb201"
+    },
+    {
+      "path": "retrieval_schema.json",
+      "role": "retrieval_schema",
+      "sha256": "c0673f3baf6c84b691e6c3486969b5097fb9af53dc1d19338ccc736d0f403dca"
+    },
+    {
+      "path": "tasks/sample_examples.jsonl",
+      "role": "draft_example",
+      "sha256": "ec054a385b893abb4d8ddf6349849da9f91563a2cc63175bb327dba0210df5a1",
+      "count": 6
+    },
+    {
+      "path": "tasks/dev.jsonl",
+      "role": "dev",
+      "sha256": "33b5e89575e8b6c2d7409fea3f55004780769ace5481d56c7cc97e1496b7b5d2",
+      "count": 60
+    },
+    {
+      "path": "tasks/test_v0.1.jsonl",
+      "role": "test_v0.1",
+      "sha256": "e930e6357a2419cb3061a49695e932a57c19f3babc8a0a69cbd2ff84d723a23e",
+      "count": 240
+    },
+    {
+      "path": "retrieval/corpus.jsonl",
+      "role": "retrieval_corpus",
+      "sha256": "aa40ea4585983dfc378acdde2279b53ce867926500ea545ee1b4bd86b1e11497",
+      "count": 48
+    },
+    {
+      "path": "retrieval/queries.jsonl",
+      "role": "retrieval_queries",
+      "sha256": "bda88f007425df46b3374983479d8acfba3e840b2e1f6c1dcbf103bdf7585be4",
+      "count": 48
+    }
+  ]
+}

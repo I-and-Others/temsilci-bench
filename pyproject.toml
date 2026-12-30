@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "temsilci-bench"
+version = "0.1.0"
+description = "Open, versioned Turkish customer support benchmark for LLMs, tool calling, calibration, and selective abstention."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [
+    { name = "I&Others / Muhammet Arslan", email = "mvollstagg@gmail.com" },
+]
+keywords = ["turkish", "benchmark", "customer-support", "llm-eval", "calibration", "mcp", "tool-calling"]
+license = { file = "LICENSE" }
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+mcp = ["mcp>=1.0"]
+
+[project.scripts]
+temsilci-bench-validate = "temsilci_bench.validate:main"
+temsilci-bench-contamination = "temsilci_bench.contamination:main"
+temsilci-bench-run = "temsilci_bench.runner:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

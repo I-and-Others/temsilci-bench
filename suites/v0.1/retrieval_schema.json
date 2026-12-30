@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TemsilciBench v0.1 Retrieval Evaluation",
+  "description": "Schema for Turkish customer support KB retrieval corpus and queries.",
+  "oneOf": [
+    {
+      "title": "CorpusDocument",
+      "type": "object",
+      "required": ["id", "sector", "title", "text", "language", "license"],
+      "properties": {
+        "id": { "type": "string", "minLength": 3 },
+        "sector": { "type": "string", "enum": ["ecommerce", "saas_hosting", "technical_api", "policy_legal"] },
+        "title": { "type": "string", "minLength": 2 },
+        "text": { "type": "string", "minLength": 10 },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "language": { "type": "string", "const": "tr" },
+        "license": { "type": "string", "const": "LicenseRef-MITNC-1.0" }
+      }
+    },
+    {
+      "title": "RetrievalQuery",
+      "type": "object",
+      "required": ["id", "sector", "query", "relevant_ids", "language", "license"],
+      "properties": {
+        "id": { "type": "string", "minLength": 3 },
+        "sector": { "type": "string", "enum": ["ecommerce", "saas_hosting", "technical_api", "policy_legal"] },
+        "query": { "type": "string", "minLength": 5 },
+        "relevant_ids": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "hard_negative_ids": { "type": "array", "items": { "type": "string" } },
+        "difficulty": { "type": "string", "enum": ["easy", "medium", "hard"] },
+        "language": { "type": "string", "const": "tr" },
+        "license": { "type": "string", "const": "LicenseRef-MITNC-1.0" }
+      }
+    }
+  ]
+}
