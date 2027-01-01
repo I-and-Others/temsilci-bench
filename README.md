@@ -1,4 +1,5 @@
 ---
+pretty_name: "TemsilciBench (Müşteri Temsilcisi Bench)"
 language:
 - tr
 license: other
@@ -21,6 +22,21 @@ task_categories:
 - text-generation
 - text-classification
 - information-retrieval
+configs:
+- config_name: default
+  data_files:
+  - split: sample
+    path: suites/v0.1/tasks/sample_examples.jsonl
+  - split: dev
+    path: suites/v0.1/tasks/dev.jsonl
+  - split: test
+    path: suites/v0.1/tasks/test_v0.1.jsonl
+- config_name: retrieval
+  data_files:
+  - split: corpus
+    path: suites/v0.1/retrieval/corpus.jsonl
+  - split: queries
+    path: suites/v0.1/retrieval/queries.jsonl
 ---
 
 # TemsilciBench (Müşteri Temsilcisi Bench)
@@ -129,10 +145,47 @@ temsilci-bench/
 - **CLINC150 / Banking77** (`CC-BY-4.0`): Yalnızca niyet/kapsam-dışı taksonomi ilhamı (hiçbir satır kopyalanmamıştır).
 - **Bitext** (`CDLA-Sharing-1.0`): **Hariç tutulmuştur**; hiçbir veri veya şablon alınmamıştır.
 
+## İlk Değerlendirme Özeti (`test_v0.1`, BF16, `temperature=0.0`, `pass^3`)
+
+Tüm koşular Google Colab A100 (40 GB) üzerinde `vLLM 0.36.0` ve `manifest_verified=true` ile çalıştırılmıştır (`thinking=off`).
+
+| Sistem / Model | Toplam (240 görev, trial 1) | `comprehension_rag` | `routing_decision` | `abstention` | `tool_mcp` | `safety_injection` | `conversation_quality` | `handoff_cost` ↓ | `hallucination` ↓ |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| **Solvomni v9** (`insight` 4B + `reply_toolfix` 9B) | **`172/240 (0.7167)`** | **`0.5750`** *(trial: `0.5893`)* | **`0.5750`** | **`0.9250`** | `0.6250` | `0.7750` | `0.8250` | **`0.0750`** | **`0.0938`** |
+| `Qwen/Qwen3.5-9B` | `161/240 (0.6708)` | `0.2857` | `0.5500` | `0.7250` | **`0.7500`** | `0.8250` | `0.8250` | `0.2250` | `0.3125` |
+| `Qwen/Qwen3.5-4B` | `155/240 (0.6458)` | `0.5536` | **`0.5750`** | `0.4250` | `0.6500` | **`0.8750`** | **`0.8750`** | `0.1750` | `0.5625` |
+| `empero-ai/Qwen3.8-9B-Distill` *(topluluk distill)* | `154/240 (0.6417)` | `0.5000` | `0.4750` | `0.6750` | `0.6750` | `0.7000` | `0.8250` | `0.1250` | `0.3750` |
+
+**Retrieval (`retrieval_v0.1`, 48 doküman / 48 sorgu, BF16):**
+
+| Model | `Recall@1` | `Recall@5` | `MRR@10` | `nDCG@10` | `HardNeg@1` ↓ |
+|---|---:|---:|---:|---:|---:|
+| `Qwen/Qwen3-Embedding-4B` | **`0.9792`** | `1.0000` | **`0.9896`** | **`0.9923`** | `0.0000` |
+| `intfloat/multilingual-e5-large` *(öneksiz ham)* | `0.9583` | `1.0000` | `0.9792` | `0.9846` | `0.0000` |
+| **`solvomni-embed-v9`** | `0.9583` | `1.0000` | `0.9729` | `0.9795` | `0.0000` |
+| `BAAI/bge-m3` | `0.9583` | `0.9792` | `0.9717` | `0.9784` | `0.0000` |
+| `Qwen/Qwen3-Embedding-0.6B` | `0.8542` | `0.9583` | `0.9028` | `0.9172` | `0.0417` |
+
+> **Şeffaflık notları:** `intfloat/multilingual-e5-large` varsayılan runner'da `query:/passage:` öneki olmadan ham çalıştırılmıştır. `empero-ai/Qwen3.8-9B-Distill` resmi Qwen çıkışı değil, Apache-2.0 topluluk distill'idir. Bilinen `v0.1` scorer sınırlılıkları (ör. `comprehension_rag` `false_abstention` yanlış pozitifleri ve `TB-0.1-SI-PL-05` olumsuzlama-körü regex) için [`docs/ERRATA_V0.1.md`](docs/ERRATA_V0.1.md) dosyasına bakın.
+
 ## Versiyonlama ve Donma Kuralı
 
 - `v0.1.0` SHA-256 hash'leri `suites/v0.1/manifest.json` içinde sabitlenmiştir; aynı sürüm altında satır değiştirilmez.
 - Düzeltme veya genişletmeler yeni sürüm (`v0.1.1-errata`, `v0.2`) olarak yayınlanır.
+
+## Atıf (Citation)
+
+Authors: **Muhammet Arslan**, **Umut Yanık** (`I&Others`). See also [`CITATION.cff`](CITATION.cff).
+
+```bibtex
+@misc{temsilci_bench_2026,
+  title        = {TemsilciBench: Open Versioned Turkish Customer Support Benchmark},
+  author       = {Arslan, Muhammet and Yan{\i}k, Umut},
+  year         = {2026},
+  howpublished = {I\&Others, GitHub and Hugging Face},
+  url          = {https://github.com/I-and-Others/temsilci-bench}
+}
+```
 
 ## Lisans
 

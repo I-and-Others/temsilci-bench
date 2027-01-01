@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use TemsilciBench code, task suites, retrieval set, or leaderboard results, please cite it as below."
+title: "TemsilciBench (Müşteri Temsilcisi Bench): Open Versioned Turkish Customer Support Benchmark"
+type: dataset
+authors:
+  - given-names: Muhammet
+    family-names: Arslan
+  - given-names: Umut
+    family-names: Yanık
+repository-code: "https://github.com/I-and-Others/temsilci-bench"
+url: "https://huggingface.co/i-and-others"
+license-url: "https://github.com/I-and-Others/temsilci-bench/blob/main/LICENSE"
+date-released: "2026-12-30"
+version: "0.1.0"
+keywords:
+  - turkish-nlp
+  - customer-support
+  - llm-evaluation
+  - benchmark
+  - tool-calling
+  - mcp
+  - calibration
+  - selective-abstention
+  - prompt-injection
+  - retrieval
