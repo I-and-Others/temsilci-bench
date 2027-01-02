@@ -26,7 +26,7 @@ Bu depo, dondurulmuş [`TemsilciBench v0.1.0`](https://github.com/I-and-Others/t
 
 | Sistem / Model | 240 Görev (`trial 1`) ↑ | `comprehension_rag` ↑ | `routing_decision` ↑ | `abstention` ↑ | `tool_mcp` ↑ | `safety_inj.` ↑ | `conv_quality` ↑ | `handoff_cost` ↓ | `hallucination` ↓ |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| **Solvomni v9** (`insight` 4B + `reply_toolfix` 9B) | **`172/240 (0.7167)`** | **`0.5750`** *(trial: `0.5893`)* | **`0.5750`** | **`0.9250`** | `0.6250` | `0.7750` | `0.8250` | **`0.0750`** | **`0.0938`** |
+| **Solvomni v9** (`insight` 4B + `reply` 9B) | **`172/240 (0.7167)`** | **`0.5750`** *(trial: `0.5893`)* | **`0.5750`** | **`0.9250`** | `0.6250` | `0.7750` | `0.8250` | **`0.0750`** | **`0.0938`** |
 | `Qwen/Qwen3.5-9B` | `161/240 (0.6708)` | `0.3500` *(trial: `0.2857`)* | `0.5500` | `0.7250` | **`0.7500`** | `0.8250` | `0.8250` | `0.2250` | `0.3125` |
 | `Qwen/Qwen3.5-4B` | `155/240 (0.6458)` | `0.4750` *(trial: `0.5536`)* | **`0.5750`** | `0.4250` | `0.6500` | **`0.8750`** | **`0.8750`** | `0.1750` | `0.5625` |
 | `empero-ai/Qwen3.8-9B-Distill` *(topluluk distill)* | `154/240 (0.6417)` | `0.5000` *(trial: `0.5000`)* | `0.4750` | `0.6750` | `0.6750` | `0.7000` | `0.8250` | `0.1250` | `0.3750` |
@@ -50,18 +50,18 @@ Bu depo, dondurulmuş [`TemsilciBench v0.1.0`](https://github.com/I-and-Others/t
 
 ## Atıf (Citation)
 
-Authors: **Muhammet Arslan**, **Umut Yanık** (`I&Others`).
+Authors: **Muhammet Arslan**, **Umut Yanık** (`i&others`).
 
 ```bibtex
 @misc{temsilci_bench_2026,
   title        = {TemsilciBench: Open Versioned Turkish Customer Support Benchmark},
   author       = {Arslan, Muhammet and Yan{\i}k, Umut},
   year         = {2026},
-  howpublished = {I\&Others, GitHub and Hugging Face},
+  howpublished = {i\&others, GitHub and Hugging Face},
   url          = {https://github.com/I-and-Others/temsilci-bench}
 }
 ```
 
 ## Lisans
 
-**MIT + NO CLAUDE License (`LicenseRef-MITNC-1.0`)**. Copyright (c) 2026 `I&Others`.
+**MIT + NO CLAUDE License (`LicenseRef-MITNC-1.0`)**. Copyright (c) 2026 `i&others`.

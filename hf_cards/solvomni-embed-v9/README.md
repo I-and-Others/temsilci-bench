@@ -19,7 +19,7 @@ tags:
 
 # `solvomni-embed-v9` — Türkçe Müşteri Destek Bilgi Tabanı (RAG) Gömme Modeli
 
-> **Kuruluş:** `I&Others` (`Solvomni`) — [`iandother.dev`](https://iandother.dev) | **Benchmark:** `TemsilciBench v0.1.0` (`retrieval_v0.1`, `frozen`) | **Lisans:** `LicenseRef-MITNC-1.0`
+> **Kuruluş:** `i&others` (`Solvomni`) — [`iandother.dev`](https://iandother.dev) | **Benchmark:** `TemsilciBench v0.1.0` (`retrieval_v0.1`, `frozen`) | **Lisans:** `LicenseRef-MITNC-1.0`
 
 **`solvomni-embed-v9`**, Türkçe çok sektörlü (`ecommerce`, `saas_hosting`, `technical_api`, `policy_legal`) müşteri destek bilgi tabanı araması ve zor çeldirici (hard-negative) ayrımı için eğitilmiş gömme (embedding) modelidir.
 
@@ -51,18 +51,18 @@ Tüm modeller aynı Colab A100 (40 GB) ortamında `vLLM 0.36.0` (`--runner pooli
 
 ## Atıf (Citation)
 
-Authors: **Muhammet Arslan**, **Umut Yanık** (`I&Others`).
+Authors: **Muhammet Arslan**, **Umut Yanık** (`i&others`).
 
 ```bibtex
 @misc{solvomni_v9_2026,
   title        = {Solvomni v9: Specialized Turkish Customer Support Models Evaluated on TemsilciBench v0.1},
   author       = {Arslan, Muhammet and Yan{\i}k, Umut},
   year         = {2026},
-  howpublished = {I\&Others, GitHub and Hugging Face},
+  howpublished = {i\&others, GitHub and Hugging Face},
   url          = {https://github.com/I-and-Others/temsilci-bench}
 }
 ```
 
 ## Lisans
 
-Bu model **MIT + NO CLAUDE License (`LicenseRef-MITNC-1.0`)** ile lisanslanmıştır. Copyright (c) 2026 `I&Others`. Detaylar için `LICENSE` dosyasına bakın. Anthropic/Claude ve `Bitext` (`CDLA-Sharing-1.0`) hiçbir aşamada kullanılmamıştır.
+Bu model **MIT + NO CLAUDE License (`LicenseRef-MITNC-1.0`)** ile lisanslanmıştır. Copyright (c) 2026 `i&others`. Detaylar için `LICENSE` dosyasına bakın. Anthropic/Claude ve `Bitext` (`CDLA-Sharing-1.0`) hiçbir aşamada kullanılmamıştır.

@@ -1,6 +1,6 @@
 # TemsilciBench v0.1 — Tasarım, Metrik Formülleri ve Metodoloji Rehberi
 
-Bu doküman, `I&Others` altında geliştirilen ve GitHub, Hugging Face ve `iandother.dev` üzerinden yayınlanacak açık kaynak Türkçe müşteri temsilcisi benchmark'ı **TemsilciBench v0.1**'in tasarım ilkelerini, kesin metrik formüllerini, klasör düzenini ve değerlendirme protokolünü tanımlar.
+Bu doküman, `i&others` altında geliştirilen ve GitHub, Hugging Face ve `iandother.dev` üzerinden yayınlanacak açık kaynak Türkçe müşteri temsilcisi benchmark'ı **TemsilciBench v0.1**'in tasarım ilkelerini, kesin metrik formüllerini, klasör düzenini ve değerlendirme protokolünü tanımlar.
 
 > **Bağlam:** `anj-1` bizim 50M parametreli PoC çalışmamızdı; **TemsilciBench v0.1** ise özellikle `solvomni` için fine-tune edilen modelleri (`solvomni-insight`, `solvomni-reply` ve embedding modelleri) açık kaynak baz modellerle adil, dondurulmuş ve tekrarlanabilir biçimde kıyaslamak için hazırlanmıştır.
 

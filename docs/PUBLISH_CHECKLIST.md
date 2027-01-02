@@ -1,6 +1,6 @@
 # TemsilciBench v0.1 — Yayın Kontrol Listesi (GitHub, Hugging Face, `iandother.dev`)
 
-> **Sürüm:** `v0.1.0` (`frozen`) | **Lisans:** `LicenseRef-MITNC-1.0` (`I&Others`)
+> **Sürüm:** `v0.1.0` (`frozen`) | **Lisans:** `LicenseRef-MITNC-1.0` (`i&others`)
 > **Durum:** Teknik altyapı & doğrulama hazır; gerçek GPU değerlendirme koşuları (Colab) ve kamuya açık yükleme adımları aşağıda izlenir.
 
 ---

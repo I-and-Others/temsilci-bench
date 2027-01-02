@@ -22,7 +22,7 @@ tags:
 
 # `solvomni-insight-v9` (4B) — Türkçe Müşteri Destek Analiz, Yönlendirme ve Devir Modeli
 
-> **Kuruluş:** `I&Others` (`Solvomni`) — [`iandother.dev`](https://iandother.dev) | **Benchmark:** `TemsilciBench v0.1.0` (`frozen`, `manifest_verified=true`) | **Lisans:** `LicenseRef-MITNC-1.0`
+> **Kuruluş:** `i&others` (`Solvomni`) — [`iandother.dev`](https://iandother.dev) | **Benchmark:** `TemsilciBench v0.1.0` (`frozen`, `manifest_verified=true`) | **Lisans:** `LicenseRef-MITNC-1.0`
 
 **`solvomni-insight-v9`**, `Qwen/Qwen3.5-4B` tabanı üzerinde **Solvomni** müşteri destek yönlendirme hattı için özelleştirilmiş, BF16 formatında çalışan **4B parametreli** Türkçe karar ve kalibrasyon modelidir. Müşteri konuşmalarını okuyarak tek geçerli JSON içinde `sentiment`, `intent`, `urgency`, `handoff`, `confidence` ve `escalation_score` döndürür.
 
@@ -47,7 +47,7 @@ Aynı donmuş benchmark (`test_v0.1`, `routing_decision`, 40 zor görev, `temper
 | `Qwen/Qwen3.5-9B` | 9B | `0.8419` (`33/40`) | `0.6759` (`33/40`) | `0.8441` (`33/40`) | `0.7158` (`31/40`) | `0.0952` | `0.1579` | `0.2250` | `0.0763` | `0.4029` | `0.4045` | `0.8000` | `0.5500` |
 | `empero-ai/Qwen3.8-9B-Distill` *(topluluk distill)* | 9B | `0.9246` (`37/40`) | `0.5770` (`32/40`) | **`0.8633`** (`34/40`) | `0.6126` (`28/40`) | **`0.0476`** | `0.1053` | `0.1250` | `0.0849` | `0.4687` | `0.4768` | `0.7500` | `0.4750` |
 
-> **Solvomni v9 Sistem Skoru:** `solvomni-insight-v9` (`routing_decision`) + `solvomni-reply-v9-toolfix` (diğer 5 track) birlikte ölçüldüğünde 240 görevlik `test_v0.1` (`trial 1`) üzerinde **`172/240 (0.7167)`** ile `Qwen/Qwen3.5-9B` (`161/240 = 0.6708`), `Qwen/Qwen3.5-4B` (`155/240 = 0.6458`) ve `empero-ai/Qwen3.8-9B-Distill` (`154/240 = 0.6417`) modellerinin tamamının önündedir.
+> **Solvomni v9 Sistem Skoru:** `solvomni-insight-v9` (`routing_decision`) + `solvomni-reply-v9` (diğer 5 track) birlikte ölçüldüğünde 240 görevlik `test_v0.1` (`trial 1`) üzerinde **`172/240 (0.7167)`** ile `Qwen/Qwen3.5-9B` (`161/240 = 0.6708`), `Qwen/Qwen3.5-4B` (`155/240 = 0.6458`) ve `empero-ai/Qwen3.8-9B-Distill` (`154/240 = 0.6417`) modellerinin tamamının önündedir.
 
 ## Şeffaf Sınırlılıklar ve `v10` Yol Haritası
 
@@ -64,18 +64,18 @@ Aynı donmuş benchmark (`test_v0.1`, `routing_decision`, 40 zor görev, `temper
 
 ## Atıf (Citation)
 
-Authors: **Muhammet Arslan**, **Umut Yanık** (`I&Others`).
+Authors: **Muhammet Arslan**, **Umut Yanık** (`i&others`).
 
 ```bibtex
 @misc{solvomni_v9_2026,
   title        = {Solvomni v9: Specialized Turkish Customer Support Models Evaluated on TemsilciBench v0.1},
   author       = {Arslan, Muhammet and Yan{\i}k, Umut},
   year         = {2026},
-  howpublished = {I\&Others, GitHub and Hugging Face},
+  howpublished = {i\&others, GitHub and Hugging Face},
   url          = {https://github.com/I-and-Others/temsilci-bench}
 }
 ```
 
 ## Lisans
 
-Bu model **MIT + NO CLAUDE License (`LicenseRef-MITNC-1.0`)** ile lisanslanmıştır. Copyright (c) 2026 `I&Others`. Detaylar için `LICENSE` dosyasına bakın. Anthropic/Claude modelleri geliştirme, sentetik veri üretimi ve değerlendirme dahil hiçbir aşamada kullanılmaz.
+Bu model **MIT + NO CLAUDE License (`LicenseRef-MITNC-1.0`)** ile lisanslanmıştır. Copyright (c) 2026 `i&others`. Detaylar için `LICENSE` dosyasına bakın. Anthropic/Claude modelleri geliştirme, sentetik veri üretimi ve değerlendirme dahil hiçbir aşamada kullanılmaz.
