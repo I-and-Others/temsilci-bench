@@ -21,7 +21,7 @@ size_categories:
 task_categories:
 - text-generation
 - text-classification
-- information-retrieval
+- text-retrieval
 configs:
 - config_name: default
   data_files:

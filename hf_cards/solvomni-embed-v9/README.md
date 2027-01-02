@@ -1,8 +1,7 @@
 ---
 language:
 - tr
-# TODO: Yayınlamadan önce eğitimin dayandığı tam taban model HF ID'sini girin
-base_model: <base-model-id>
+# TODO: Yayınlamadan önce eğitimin dayandığı tam taban model HF ID'sini ekleyebilirsiniz (ör. base_model: BAAI/bge-m3)
 license: other
 license_name: mitnc-1.0
 license_link: LICENSE
@@ -46,7 +45,7 @@ Tüm modeller aynı Colab A100 (40 GB) ortamında `vLLM 0.36.0` (`--runner pooli
 
 ## Şeffaf Sınırlılıklar
 
-- **Yükleme öncesi TODO:** YAML frontmatter içindeki `base_model: <base-model-id>` alanını eğitimde kullanılan tam taban model kimliğiyle güncelleyin.
+- **Taban model notu:** Eğitimde kullanılan tam taban model HF ID'si YAML frontmatter'a `base_model: ...` olarak eklenebilir.
 - **Önek şeffaflığı:** `intfloat/multilingual-e5-large` varsayılan runner'da `query:/passage:` öneki olmadan ham çalıştırılmıştır (`embedding_prefix_mode: "raw_no_prefix"`).
 - **Tavan etkisi:** `retrieval_v0.1` görece kısa dokümanlardan (ort. 123 karakter) oluştuğu için ilk 4 model `0.978–0.992 nDCG@10` bandında kümelenmiştir. `TemsilciBench v0.2`'de uzun çok-paragraflı dokümanlar ve çapraz-sektör hard-negative eşleriyle ayrım gücü artırılacaktır.
 
